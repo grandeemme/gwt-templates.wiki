@@ -1,0 +1,303 @@
+#summary A list of all pre-registered widgets which can be used in templates
+#labels Featured
+
+= List of Widgets =
+
+Below you can find a list of all pre-registered widgets. 
+
+== t:html ==
+
+This is a block widget used to visualize the given HTML. It uses a "div" tag as the container of the given HTML.
+
+{{{
+Template:
+ <t:html t:name="abc"/>
+
+Usage:
+  panel.setFieldValue("abc", "<h1>Hello, world!</h1><p>My paragraph</p>");
+}}}
+
+== t:inlineHTML ==
+
+This is an inline widget used to visualize the given HTML. It uses a "span" tag as the container of the given HTML.
+
+{{{
+Template:
+ <t:inlineHTML t:name="abc"/>
+
+Usage:
+  panel.setFieldValue("abc", "Hello <strong>world</strong>!");
+}}}
+
+== t:input ==
+
+A simple text input element.
+
+{{{
+Template:
+ <t:input t:name="abc" t:value="toto"/>
+ <!-- t:value parameter defines the default value of the  field -->
+
+Usage:
+  panel.setFieldValue("abc", "John Smith");
+  String value = (String) panel.getFieldValue("abc");
+}}}
+
+
+== t:checkbox ==
+
+A checkbox element. Multiple checkbox elements with the same name can be used at the same time. 
+
+{{{
+Template:
+ <t:checkbox t:name="abc" t:value="one" t:labelKey="label.one" />
+ <t:checkbox t:name="abc" t:value="two" t:labelKey="label.two" t:selected="true"/>
+ <t:checkbox t:name="abc" t:value="three" t:labelKey="label.three" />
+
+Usage:
+  // Selects the first checkbox
+  panel.setFieldValue("abc", "one");
+
+  // Returns the first selected value
+  String value = (String) panel.getFieldValue("abc");
+ 
+  // Returns all selected values 
+  List<String> values = (List<String>) panel.getFieldValues("abc");
+
+}}}
+
+
+== t:radio == 
+
+A radio button element. Multiple radio elements with the same name can be used at the same time. 
+
+{{{
+Template:
+ <t:radio t:name="abc" t:value="one" t:labelKey="label.one" />
+ <t:radio t:name="abc" t:value="two" t:labelKey="label.two" t:selected="true"/>
+ <t:radio t:name="abc" t:value="three" t:labelKey="label.three" />
+
+Usage:
+  // Selects the first checkbox
+  panel.setFieldValue("abc", "one");
+
+  // Returns the selected value
+  String value = (String) panel.getFieldValue("abc");
+}}}
+
+== t:hidden == 
+
+A hidden form element.
+
+{{{
+Template:
+ <t:hidden t:name="abc" t:value="my hidden value" t:labelKey="label.one" />
+
+Usage:
+  // Sets a new hidden value
+  panel.setFieldValue("abc", "new hidden value");
+
+  // Gets the hidden value
+  String value = (String) panel.getFieldValue("abc");
+}}}
+
+== t:readonly == 
+
+Deprecated. Use the t:panel, t:html and t:inlineHTML instead.
+
+== t:password == 
+
+A password input box.
+
+{{{
+Template:
+ <t:password t:name="abc" t:value="default pass"/>
+
+Usage:
+  // Sets a new password
+  panel.setFieldValue("abc", "new password");
+
+  // Gets the password
+  String value = (String) panel.getFieldValue("abc");
+}}}
+
+== t:button == 
+
+A clickable button.
+
+{{{
+Template:
+ <t:button t:name="abc" t:label="My Button"/>
+ <t:button t:name="abc" t:labelKey="label.one"/>
+
+Usage:
+ panel.addClickListener("abc", new ClickListener() {
+            public void onClick(Widget sender) {
+                Window.alert("Hello, world!");
+            }
+        });
+}}}
+
+== t:submit == 
+
+This button is used to call all registered submit listeners.
+
+{{{
+Template:
+ <t:submit t:label="Submit Me!"/>
+ <t:submit t:labelKey="btn.submit"/>
+
+Usage:
+ // This submit listener is called by any submit button 
+ // defined in the form
+ panel.addSubmitListener(new ClickListener() {
+     public void onClick(Widget sender) {
+          Window.alert("Hello, world!");
+     }
+ });
+
+}}}
+
+
+== t:clear == 
+
+
+This button is used cleans up the form or a part of the form.
+
+{{{
+Template:
+ <!-- Cleans up the whole form -->
+ <t:clear t:label="Clear Me!"/>
+ <t:clear t:labelKey="btn.clear"/>
+
+ <!-- Cleans up only specific widgets and their children (if any) -->
+ <t:clear t:for="fieldToClear" t:label="Clear Me!"/>
+ <t:clear t:for="fieldToClear" t:labelKey="btn.clear"/>
+
+Usage:
+ // This submit listener is called by any submit button 
+ // defined in the form
+ panel.addSubmitListener(new ClickListener() {
+     public void onClick(Widget sender) {
+          Window.alert("Hello, world!");
+     }
+ });
+
+}}}
+
+== t:cancel == 
+
+Calls all registered cancel listeners.
+
+{{{
+Template:
+ <t:cancel t:label="Cancel"/>
+ <t:cancel t:labelKey="btn.cancel"/>
+
+Usage:
+  panel.addCancelListener(new ClickListener() {
+      public void onClick(Widget sender) {
+          Window.alert("Cancelled...");
+      }
+  });
+
+}}}
+
+== t:textarea == 
+
+A simple named textarea form element.
+
+{{{
+Template:
+  <t:textarea t:name="abc"  />
+
+Usage:
+  panel.setFieldValue("abc", "The content to set");
+  String value = (String) panel.getFieldValue("abc");
+}}}
+
+== t:panel == 
+
+Panels are used as containers for user-defined widgets. They can be considered as "placeholders" in the template where the real widget should be inserted programatically.
+
+{{{
+Template:
+  <t:panel t:name="abc" />
+
+Usage:
+  Widget widget = newWidget();
+  panel.setFieldWidget("abc", widget);
+
+}}}
+
+== t:view == 
+
+A simple panel  (deprecated; use the panel instead)
+
+== t:disclosure / t:header == 
+
+Disclosure panel with a clickable header. The header is defined by the "t:header" internal tag. The rest of the HTML content (with internal widgets) can hidden/shown when user clicks on the header.
+
+{{{
+Template:
+
+  <!-- Simple disclosure panel with an HTML content -->  
+  <t:disclosure>
+     <t:header><h1>Click me!</h1></t:header>
+     <h1>Hidden Stuff</h1>
+     <p>This paragraph and the corresponding header
+     can be shown or they can be hidden</p>
+  </t:disclosure>
+
+ or:
+
+  <!-- This is an example of a disclosure panel with 
+       multiple internal widgets -->
+  <t:disclosure>
+     <t:header><h1><t:label t:labelKey="disclosure.label"/></h1></t:header>
+     <t:blockLabel t:labelKey="label.content"/>
+     <t:html t:name="content"/>
+  </t:disclosure>
+
+}}}
+
+== t:tabs / t:tab == 
+
+Tabs widget creates a set of switchable tabs. All other content is ignored. 
+
+{{{
+  <t:tabs>
+    <t:tab t:labelKey="tab.first" t:selected="true">
+       This is a content of the first tab...
+    </t:tab>
+    <t:tab t:labelKey="tab.second">
+       This is a content of the second tab...
+    </t:tab>
+  </t:tabs>
+}}}
+
+
+== t:blockLabel  == 
+
+A label contained in a "div" element. 
+
+{{{
+<t:blockLabel t:label="My label" />
+<t:blockLabel t:labelKey="label.one" />
+}}}
+  
+== t:label  == 
+
+A simple label contained in a "span" element. 
+
+{{{
+<t:label t:label="My label" />
+<t:label t:labelKey="label.one" />
+}}}
+  
+== t:hyperlink  == 
+
+{{{
+<t:link t:token="MyHistoryToken" t:label="My reference" />
+<t:link t:token="MyHistoryToken" t:labelKey="label.one" />
+}}}
